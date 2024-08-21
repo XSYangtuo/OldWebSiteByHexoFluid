@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    /* Tooltip 容器 */
+.tooltip {
+    position: relative;
+    display: inline-block;
+    border-bottom: 1px dotted black; /* 悬停元素上显示点线 */
+}
+ 
+/* Tooltip 文本 */
+.tooltip .tooltiptext {
+    display: none;
+    width:30vw;
+    background-color: black;
+    color: #fff;
+    text-align: center;
+    padding: 5px 0;
+    border-radius: 6px;
+ 
+    /* 定位 */
+    position: absolute;
+    z-index: 1;
+}
+.tooltip{
+    display: inline;
+    border:none;
+    color: blue;
+}
+/* 鼠标移动上去后显示提示框 */
+.tooltip:hover .tooltiptext {
+    display: inline;
+}
+</style>
+<p>丁仪说：“琼斯博士，您可以活下去了，物理学没有完结，才刚刚开始，就像人类知道地球形状后，地理学刚刚开始一样。我们都错了，要说最接近事实的论述，是夏迪斯大爷刚才做出的，我虽不相信真主，但宇宙之深奥之神奇远远超过我们的想象。”</p>
+<p>“我想起来了，上世纪，英国人阿瑟·克拉克在科幻小说中提出过宇宙负片的概念
+    <span class="tooltip">
+    <sup>[3]</sup>
+    <span class="tooltiptext">
+        阿瑟·克拉克的《2001太空漫游》：“白色天空里的这些黑洞是星星——他很可能是在看一张银河照片的底片。”
+    </span>
+</span>，但谁会想到它成为现实呢？”</p>
+<p>“可现在怎么办？”总工程师问。</p>
+<body>
+    
+    
+</body>
+</html>

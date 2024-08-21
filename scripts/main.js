@@ -1,0 +1,1 @@
+hexo.extend.injector.register('body_end', '<script type="text/javascript" src="/js/testJS.js"></script>', 'home');
