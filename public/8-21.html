@@ -16,15 +16,15 @@
   <meta name="author" content="XSYangtuo">
   <meta name="keywords" content="XSYangtuo">
   
-    <meta name="description" content="write down">
+    <meta name="description" content="更新git-gitcode-server的服务器更新方式，让服务器文件更新更快捷">
 <meta property="og:type" content="article">
 <meta property="og:title" content="8-21">
 <meta property="og:url" content="http://xsyangtuo.top/8-21.html">
 <meta property="og:site_name" content="羊驼老师">
-<meta property="og:description" content="write down">
+<meta property="og:description" content="更新git-gitcode-server的服务器更新方式，让服务器文件更新更快捷">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2024-08-21T03:54:29.000Z">
-<meta property="article:modified_time" content="2024-08-21T03:54:57.597Z">
+<meta property="article:modified_time" content="2024-08-21T06:39:46.932Z">
 <meta property="article:author" content="XSYangtuo">
 <meta property="article:tag" content="技术">
 <meta name="twitter:card" content="summary_large_image">
@@ -232,7 +232,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          5 字
+          354 字
         
       </span>
     
@@ -243,7 +243,7 @@
         
         
         
-          1 分钟
+          3 分钟
         
       </span>
     
@@ -285,10 +285,35 @@
             
               <div class="markdown-body">
                 
-                <p>write down</p>
+                <p>更新git-gitcode-server的服务器更新方式，让服务器文件更新更快捷</p>
 <span id="more"></span>
 
-<p>更新测试</p>
+<h3 id="gitcode配置"><a href="#gitcode配置" class="headerlink" title="gitcode配置"></a>gitcode配置</h3><ul>
+<li>在gitcode.com建立自己的账号XSYangtuo</li>
+<li>下设仓库first</li>
+</ul>
+<h3 id="git本地配置"><a href="#git本地配置" class="headerlink" title="git本地配置"></a>git本地配置</h3><ul>
+<li><p>在本地hexo项目文件夹下进行如下配置：（已整理）</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><code class="hljs shell">ssh-keygen -t rsa -b 2048 -C email@example.com #生成ssh密钥，在对应的公钥中把内容复制到gitcode的设置中，完成配置<br>ssh -T git@gitcode.com#确保连接通畅，可能需要输入上一步的fingerprint<br>git init#生成本地git仓库基础配置<br>git add .#将所有内容加入git追踪（但是由于Hexo自己生成的.gitignore,因此有一些文件夹并没有加入）<br>git add -F public#强制把public文件夹也加入追踪（Hexo原因导致其被忽略）<br>git commit -m &quot;xxx&quot;#工作区上传到暂存区（到这一步还没上网）<br>git remote add origin git@gitcode.com:XSYangtuo/first.git#链接远程服务器<br>git pull origin master#从远程同步到本地（这步很无语）<br>git push origin master#推送至远程<br></code></pre></td></tr></table></figure></li>
+</ul>
+<h3 id="git-服务器配置"><a href="#git-服务器配置" class="headerlink" title="git 服务器配置"></a>git 服务器配置</h3><ul>
+<li><p>在远程服务器下信件&#x2F;firstserver进行如下初始配置：（已整理）</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs shell"><span class="hljs-meta prompt_">#</span><span class="language-bash">ssh配置同上略</span><br>git init<br>git config core.sparsecheckout true#开启稀疏检出功能，为只获取public文件夹作准备<br>git sparse-checkout init#初始化该功能<br></code></pre></td></tr></table></figure>
+</li>
+<li><p>在.git&#x2F;info&#x2F;sparse-checkout中写入（注意”&#x2F;“不能错）</p>
+<figure class="highlight actionscript"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs actionscript"><span class="hljs-keyword">public</span>/<br></code></pre></td></tr></table></figure>
+
+<p>意为只抓取public</p>
+</li>
+<li><p>如下方式进行抓取：</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs shell">git pull<br></code></pre></td></tr></table></figure></li>
+</ul>
+<h3 id="优点"><a href="#优点" class="headerlink" title="优点"></a>优点</h3><ul>
+<li>带宽消耗低</li>
+<li>更新速度快</li>
+<li>管理方便</li>
+<li>备份简单</li>
+</ul>
 
                 
               </div>
